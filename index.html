@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RankRates Music — Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header id="nav">
+    <div class="logo">RankRates Music</div>
+    <nav>
+      <button id="nav-home" class="nav-btn">Home</button>
+      <button id="nav-artists" class="nav-btn">Artists</button>
+      <button id="nav-search" class="nav-btn">Search</button>
+      <button id="nav-playlists" class="nav-btn">Your Playlists</button>
+    </nav>
+    <div id="auth-area">
+      <span id="signed-in-info" style="display:none;">
+        <img id="nav-avatar" class="avatar-sm" src="" alt="avatar"/>
+        <span id="nav-display"></span>
+        <button id="btn-signout">Sign out</button>
+      </span>
+      <span id="signed-out-info">
+        <button id="btn-signin">Sign In</button>
+        <button id="btn-signup">Sign Up</button>
+      </span>
+    </div>
+  </header>
+
+  <main id="app">
+    <aside id="left-col">
+      <section id="daily-picks" class="card">
+        <h3>Daily Picks</h3>
+        <div id="daily-list"></div>
+      </section>
+
+      <section id="public-playlists" class="card">
+        <h3>Public Playlists</h3>
+        <div id="public-playlists-list"></div>
+      </section>
+    </aside>
+
+    <section id="center-col">
+      <div id="home-view" class="view">
+        <h2>Home</h2>
+        <div id="songs-list" class="songs-grid"></div>
+      </div>
+
+      <div id="artists-view" class="view hidden">
+        <h2>Artists</h2>
+        <div id="artists-list" class="artists-grid"></div>
+      </div>
+
+      <div id="search-view" class="view hidden">
+        <h2>Search</h2>
+        <input id="search-input" placeholder="Search songs, artists, albums..." />
+        <div id="search-results"></div>
+      </div>
+
+      <div id="playlists-view" class="view hidden">
+        <h2>Your Playlists</h2>
+        <button id="btn-create-playlist">Create Playlist</button>
+        <div id="your-playlists-list"></div>
+      </div>
+
+      <div id="profile-view" class="view hidden">
+        <!-- rendered by renderProfile(username) -->
+      </div>
+    </section>
+
+    <aside id="right-col">
+      <section class="card">
+        <h3>Upload</h3>
+        <button id="btn-open-upload">Upload Song</button>
+      </section>
+
+      <section class="card">
+        <h3>Now Playing</h3>
+        <div id="player">
+          <div id="player-cover"><img id="player-cover-img" src="" alt="" /></div>
+          <div id="player-info">
+            <div id="player-title">—</div>
+            <div id="player-artist">—</div>
+          </div>
+          <div id="player-controls">
+            <button id="prev-btn">Prev</button>
+            <button id="play-pause-btn">Play</button>
+            <button id="next-btn">Next</button>
+            <button id="player-add-btn" title="Add to playlist">Add</button>
+          </div>
+          <div id="progress-wrapper">
+            <span id="elapsed">0:00</span>
+            <div id="progress-bar" tabindex="0"><div id="progress-fill"></div><div id="progress-handle"></div></div>
+            <span id="duration">0:00</span>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Modals -->
+  <div id="modal-root"></div>
+
+  <footer>
+    <small>RankRates Music — client-only demo. "Public" means visible to users on the same browser/profile.</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
